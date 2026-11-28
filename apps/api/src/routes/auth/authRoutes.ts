@@ -13,18 +13,12 @@ async function authRoutes(app: FastifyInstance) {
   app.post<{ Body: LoginType }>(
     "/login",
     {
-      preValidation: (
-        req: FastifyRequest,
-        res: FastifyReply,
-        done: HookHandlerDoneFunction,
-      ) => {
+      preValidation: (req: FastifyRequest, res: FastifyReply) => {
         const result = loginSchema.safeParse(req.body);
         if (!result.success) {
           res.status(400).send(result.error.message);
           return;
         }
-
-        done();
       },
     },
     loginController,
