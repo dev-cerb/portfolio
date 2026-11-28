@@ -11,6 +11,7 @@ async function authorizationMiddleware(req: FastifyRequest, res: FastifyReply) {
   const authorization = await authorizationService(session);
 
   if (!authorization) {
+    res.clearCookie("session", { path: "/" });
     return res.status(401).send();
   }
 }
