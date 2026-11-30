@@ -10,7 +10,7 @@ async function authRoutes(app: FastifyInstance) {
   app.post<{ Body: LoginType }>(
     "/login",
     {
-      preValidation: async (req: FastifyRequest, res: FastifyReply) => {
+      preValidation: (req: FastifyRequest, res: FastifyReply) => {
         const result = loginSchema.safeParse(req.body);
         if (!result.success) {
           res.status(400).send(result.error.message);
